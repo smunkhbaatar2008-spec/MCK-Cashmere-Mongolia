@@ -1,0 +1,178 @@
+// MCK Cashmere — өгөгдлийн сангийн бүтэц.
+// Үнийг бүхэл төгрөгөөр (Int) хадгална — бутархай мөнгөний алдаанаас сэргийлнэ.
+// Өөрчилсний дараа: npx prisma migrate dev --name <нэр>
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  name        String
+  description String?
+  sortOrder   Int       @default(0)
+  products    Product[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+enum ProductStatus {
+  DRAFT // зөвхөн админд харагдана
+  ACTIVE // дэлгүүрт харагдана
+  ARCHIVED // зарахаа больсон
+}
+
+model Product {
+  id          String           @id @default(cuid())
+  slug        String           @unique
+  name        String
+  description String
+  composition String?
+  care        String?
+  /// Үнэ, бүхэл төгрөгөөр. Зөвхөн сервер дээр уншиж тооцно.
+  price       Int
+  status      ProductStatus    @default(DRAFT)
+  isNew       Boolean          @default(false)
+  categoryId  String
+  category    Category         @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  images      ProductImage[]
+  variants    ProductVariant[]
+  orderItems  OrderItem[]
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  @@index([categoryId, status])
+  @@index([status, createdAt])
+}
+
+/// R2 дээрх WebP зураг, 3 хэмжээгээр (480 / 960 / 1600px)
+model ProductImage {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  alt       String
+  width     Int
+  height    Int
+  srcSm     String
+  srcMd     String
+  srcLg     String
+  sortOrder Int     @default(0)
+
+  @@index([productId, sortOrder])
+}
+
+/// Өнгө × хэмжээ бүрийн үлдэгдэл
+model ProductVariant {
+  id         String      @id @default(cuid())
+  productId  String
+  product    Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  colorName  String
+  colorHex   String
+  size       String
+  sku        String      @unique
+  stock      Int         @default(0)
+  orderItems OrderItem[]
+
+  @@unique([productId, colorName, size])
+}
+
+// ─────────────────────────────────────────────────────────────────────
+// ЗАХИАЛГА (3-р үе шат). Үнэ, нийт дүнг зөвхөн сервер тооцож энд хадгална.
+// ─────────────────────────────────────────────────────────────────────
+
+enum OrderStatus {
+  PENDING // шинэ, баталгаажаагүй
+  CONFIRMED // брэнд баталгаажуулсан
+  SHIPPED // хүргэлтэд гарсан
+  DELIVERED // хүргэгдсэн
+  CANCELLED // цуцлагдсан (үлдэгдэл буцаана)
+}
+
+enum PaymentStatus {
+  UNPAID
+  PAID
+  REFUNDED
+}
+
+/// Төлбөрийн арга. Шинэ провайдер (QPay гэх мэт) нэмэхэд энд нэмээд src/lib/payments-д бүртгэнэ.
+enum PaymentMethod {
+  BANK_TRANSFER
+  QPAY
+}
+
+model Order {
+  id            String        @id @default(cuid())
+  /// Хүнд ойлгомжтой дугаар — "MCK-261217-4K7Q"
+  number        String        @unique
+  /// Захиалгын төлөвийн хуудасны нууц түлхүүр (дугаараас таах боломжгүй)
+  publicToken   String        @unique
+  status        OrderStatus   @default(PENDING)
+  paymentStatus PaymentStatus @default(UNPAID)
+  paymentMethod PaymentMethod @default(BANK_TRANSFER)
+  /// Төлбөрийн провайдерын гүйлгээний дугаар (дараа холбоход)
+  paymentRef    String?
+  /// Бүртгэлтэй хэрэглэгч захиалсан бол (зочин бол null)
+  customerId    String?
+  customer      Customer?     @relation(fields: [customerId], references: [id], onDelete: SetNull)
+
+  customerName String
+  phone        String
+  email        String?
+  city         String
+  district     String
+  address      String
+  note         String?
+
+  subtotal    Int
+  deliveryFee Int         @default(0)
+  total       Int
+  items       OrderItem[]
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  @@index([status, createdAt])
+  @@index([createdAt])
+  @@index([customerId])
+}
+
+/// Захиалсан мөр. Бараа хожим өөрчлөгдсөн ч түүхэнд үлдэхийн тулд нэр, үнийг хуулж хадгална.
+model OrderItem {
+  id          String          @id @default(cuid())
+  orderId     String
+  order       Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId   String?
+  product     Product?        @relation(fields: [productId], references: [id], onDelete: SetNull)
+  variantId   String?
+  variant     ProductVariant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
+  productName String
+  productSlug String
+  colorName   String
+  size        String
+  unitPrice   Int
+  quantity    Int
+
+  @@index([orderId])
+}
+
+/// Бүртгэлтэй хэрэглэгч. Нэвтрэх нэр — утасны дугаар. Нууц үгийг scrypt hash-аар л хадгална.
+model Customer {
+  id           String   @id @default(cuid())
+  phone        String   @unique
+  name         String
+  email        String?
+  passwordHash String
+  city         String?
+  district     String?
+  address      String?
+  orders       Order[]
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([createdAt])
+}

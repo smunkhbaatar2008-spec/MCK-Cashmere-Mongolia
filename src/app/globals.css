@@ -1,26 +1,1275 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * MCK Cashmere — дизайн систем «Говийн жаргал»
+ *
+ * Өнгө (Монголын байгалиас):
+ *   ember  #D4582A  Говийн жаргалын улбар — ЗОРИМОГ гол өнгө. Зөвхөн үйлдэл, онцлолд.
+ *   night  #1C1A18  Хадны хар — үндсэн дэвсгэр.
+ *   moss   #5D6A4E  Хөвдний ногоон — тайван туслах (амжилт, "байгаа" төлөв).
+ *   cloud  #CBCDC8  Үүлэн саарал — үндсэн текст.
+ *
+ * Дүрэм: улбарыг нэг дэлгэцэнд цөөн газар хэрэглэнэ. Булан ≤ 2px. Градиент зөвхөн
+ * зураг дээрх текстийг уншигдахуйц болгоход (бараан → тунгалаг).
+ */
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  /* ── Брэндийн өнгө ───────────────────────────── */
+  --color-ember: #d4582a;
+  --color-ember-strong: #e8693a;
+  --color-night: #1c1a18;
+  --color-night-2: #24211f;
+  --color-night-3: #2e2a27;
+  --color-moss: #5d6a4e;
+  --color-cloud: #cbcdc8;
+  --color-snow: #f3f2ef;
+  /* Цайвар гадаргуу (барааны зураг жинхэнэ өнгөөр харагдах хэсэгт) */
+  --color-mist: #e6e7e3;
+  /* Төлвийн өнгө (бичиг/хүрээ) — горим бүрт уншигдахуйц утгатай */
+  --color-tone-error: #f4a19b;
+  --color-tone-error-line: #f0625a;
+  --color-tone-warn: #fbb315;
+  --color-tone-ok: #8fcf7a;
+
+  /* ── Бичгийн хэмжээ (утсаас томруулна) ───────── */
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--letter-spacing: 0.22em;
+  --text-eyebrow--line-height: 1.2;
+
+  --text-display-2xl: clamp(3.2rem, 15vw, 10rem);
+  --text-display-2xl--line-height: 0.9;
+  --text-display-2xl--letter-spacing: -0.04em;
+
+  --text-display-xl: clamp(2.6rem, 9vw, 6.5rem);
+  --text-display-xl--line-height: 0.95;
+  --text-display-xl--letter-spacing: -0.035em;
+
+  --text-display-lg: clamp(2.2rem, 7vw, 5.5rem);
+  --text-display-lg--line-height: 0.95;
+  --text-display-lg--letter-spacing: -0.035em;
+
+  --text-display-md: clamp(1.9rem, 4.5vw, 3rem);
+  --text-display-md--line-height: 1;
+  --text-display-md--letter-spacing: -0.03em;
+
+  /* ── Хөдөлгөөн ───────────────────────────────── */
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 @theme inline {
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-display), var(--font-body), ui-sans-serif, sans-serif;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+  --radius-2xl: var(--radius);
+  --radius-3xl: var(--radius);
+  --radius-4xl: var(--radius);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Үндсэн (бараан) гадаргуу — shadcn бүрэлдэхүүнүүд эдгээрийг уншина */
+:root {
+  --radius: 0.125rem;
+
+  --background: #1c1a18;
+  --foreground: #cbcdc8;
+  --card: #24211f;
+  --card-foreground: #f3f2ef;
+  --popover: #24211f;
+  --popover-foreground: #f3f2ef;
+  --primary: #d4582a;
+  --primary-foreground: #1c1a18;
+  --secondary: #2e2a27;
+  --secondary-foreground: #f3f2ef;
+  --muted: #2e2a27;
+  --muted-foreground: #9c9d98;
+  --accent: #2e2a27;
+  --accent-foreground: #f3f2ef;
+  --destructive: #f0625a;
+  --border: rgb(203 205 200 / 0.14);
+  --input: rgb(203 205 200 / 0.22);
+  --ring: #d4582a;
+
+  --chart-1: #d4582a;
+  --chart-2: #5d6a4e;
+  --chart-3: #cbcdc8;
+  --chart-4: #8a6e55;
+  --chart-5: #f3f2ef;
+
+  color-scheme: dark;
+}
+
+/* Цайвар гадаргуу — барааны жагсаалт/дэлгэрэнгүйд (2-р үе шат) хэрэглэнэ */
+.surface-light {
+  --background: #e6e7e3;
+  --foreground: #1c1a18;
+  --card: #f3f2ef;
+  --card-foreground: #1c1a18;
+  --popover: #f3f2ef;
+  --popover-foreground: #1c1a18;
+  --primary: #1c1a18;
+  --primary-foreground: #f3f2ef;
+  --secondary: #d6d8d3;
+  --secondary-foreground: #1c1a18;
+  --muted: #d6d8d3;
+  --muted-foreground: #5c5d59;
+  --accent: #d6d8d3;
+  --accent-foreground: #1c1a18;
+  --destructive: #b42318;
+  --border: rgb(28 26 24 / 0.16);
+  --input: rgb(28 26 24 / 0.24);
+  --ring: #d4582a;
+  color-scheme: light;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* ───────────────────────────────────────────────────────────────────
+ * ЦАЙВАР ГОРИМ — html[data-theme="light"] (src/components/site/theme-toggle.tsx)
+ * Брэндийн токенуудыг дахин тодорхойлно: "night" = дэвсгэр, "snow" = тод бичиг гэсэн
+ * үүргээрээ хэвээр тул бүх бүрэлдэхүүн автоматаар солигдоно.
+ * Сайтын үндсэн төрх бараан; цайвар нь "Монгол цасан тал" — цаасан цагаан + хадны хар.
+ * ─────────────────────────────────────────────────────────────────── */
+[data-theme="light"] {
+  --color-night: #f2f0eb;
+  --color-night-2: #e8e5de;
+  --color-night-3: #dcd8cf;
+  --color-snow: #1a1816;
+  --color-cloud: #3b3834;
+  --color-ember: #b9481e;
+  --color-ember-strong: #a33f19;
+  --color-tone-error: #b42318;
+  --color-tone-error-line: #c0392b;
+  --color-tone-warn: #8a5300;
+  --color-tone-ok: #2e7d32;
+
+  --background: #f2f0eb;
+  --foreground: #3b3834;
+  --card: #e8e5de;
+  --card-foreground: #1a1816;
+  --popover: #f2f0eb;
+  --popover-foreground: #1a1816;
+  --primary: #b9481e;
+  --primary-foreground: #f2f0eb;
+  --secondary: #dcd8cf;
+  --secondary-foreground: #1a1816;
+  --muted: #dcd8cf;
+  --muted-foreground: #66625c;
+  --accent: #dcd8cf;
+  --accent-foreground: #1a1816;
+  --destructive: #b42318;
+  --border: rgb(26 24 22 / 0.14);
+  --input: rgb(26 24 22 / 0.24);
+  --ring: #b9481e;
+  color-scheme: light;
+}
+
+/*
+ * Аль ч горимд БАРААН үлдэх хэсгүүд: гэрэл зураг/шейдер дээрх бичиг (говь, оршил,
+ * ангиллын хавтан) болон админ. Бараан токенуудыг дахин тогтооно.
+ */
+.theme-dark {
+  --color-night: #1c1a18;
+  --color-night-2: #24211f;
+  --color-night-3: #2e2a27;
+  --color-snow: #f3f2ef;
+  --color-cloud: #cbcdc8;
+  --color-ember: #d4582a;
+  --color-ember-strong: #e8693a;
+  --color-tone-error: #f4a19b;
+  --color-tone-error-line: #f0625a;
+  --color-tone-warn: #fbb315;
+  --color-tone-ok: #8fcf7a;
+
+  --background: #1c1a18;
+  --foreground: #cbcdc8;
+  --card: #24211f;
+  --card-foreground: #f3f2ef;
+  --popover: #24211f;
+  --popover-foreground: #f3f2ef;
+  --primary: #d4582a;
+  --primary-foreground: #1c1a18;
+  --secondary: #2e2a27;
+  --secondary-foreground: #f3f2ef;
+  --muted: #2e2a27;
+  --muted-foreground: #9c9d98;
+  --accent: #2e2a27;
+  --accent-foreground: #f3f2ef;
+  --destructive: #f0625a;
+  --border: rgb(203 205 200 / 0.14);
+  --input: rgb(203 205 200 / 0.22);
+  --ring: #d4582a;
+  color-scheme: dark;
+  color: var(--foreground);
+}
+
+/* Цайвар горимд толгой хэсэг үргэлж цайвар, тунгалаг биш (зургийн дээр ч уншигдана) */
+[data-theme="light"] .site-header {
+  animation: none;
+  background-color: rgb(242 240 235 / 0.9);
+  border-bottom-color: rgb(26 24 22 / 0.1);
+}
+/* Курсорын шингэн: цайвар дэвсгэр дээр "screen" харагдахгүй тул "multiply" */
+[data-theme="light"] .splash-canvas {
+  mix-blend-mode: multiply;
+}
+
+/* Горим солих үед хуучин/шинэ дэлгэц зөөлөн уусна (View Transitions — зөвхөн opacity) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+}
+/* Барааны карт → барааны хуудас: зураг байрнаасаа урсаж томорно (ViewTransition share="morph") */
+::view-transition-group(.morph) {
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  height: 100%;
+  object-fit: cover;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Зүрх хадгалагдах агшин */
+@media (prefers-reduced-motion: no-preference) {
+  .save-pop {
+    animation: save-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .lightbox[open] {
+    animation: lightbox-in 0.3s ease-out;
+  }
+}
+@keyframes save-pop {
+  40% {
+    transform: scale(1.35);
+  }
+}
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+  }
+}
+/* Бүтэн дэлгэцийн зураг нээлттэй үед ард нь хуудас гүйхгүй */
+html:has(.lightbox[open]) {
+  overflow: hidden;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply bg-background font-sans;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-ember);
+    color: var(--color-night);
+  }
+}
+
+/* Geologica-ийн "хурц ирмэг" тэнхлэг — брэндийн гарчгийн өвөрмөц зүсэлт */
+@utility font-sharp {
+  font-variation-settings: "SHRP" 64;
+}
+
+/* ───────────────────────────────────────────────────────────────────
+ * ХӨДӨЛГӨӨН
+ *  - Анхдагч (хөдөлгөөнгүй) төлөв өөрөө бүрэн харагдана.
+ *  - Зөвхөн хэрэглэгч хөдөлгөөн багасгахыг хүсээгүй БА хөтөч нь
+ *    scroll-driven animation дэмждэг үед асна. JavaScript шаардлагагүй.
+ *  - Зөвхөн transform, opacity хөдөлнө.
+ * ─────────────────────────────────────────────────────────────────── */
+
+/* Нүүрний hero: "Нэг ширхэгээс нэг цамц хүртэл" */
+.hero-fiber {
+  height: 100svh;
+  min-height: 560px;
+}
+.hero-fiber__fiber,
+.hero-fiber__step-1 {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .hero-fiber {
+      height: 210svh;
+      view-timeline: --hero-fiber block;
+    }
+    .hero-fiber__fiber {
+      opacity: 1;
+      animation: hero-fiber-out linear both;
+      animation-timeline: --hero-fiber;
+      animation-range: contain 10% contain 75%;
+    }
+    .hero-fiber__garment {
+      animation: hero-garment-in linear both;
+      animation-timeline: --hero-fiber;
+      animation-range: contain 10% contain 85%;
+    }
+    .hero-fiber__step-1 {
+      opacity: 1;
+      animation: fade-out-up linear both;
+      animation-timeline: --hero-fiber;
+      animation-range: contain 15% contain 40%;
+    }
+    .hero-fiber__step-2 {
+      animation: fade-in-up linear both;
+      animation-timeline: --hero-fiber;
+      animation-range: contain 50% contain 75%;
+    }
+    .hero-fiber__inset {
+      display: none;
+    }
+    .hero-fiber__progress {
+      animation: grow-x linear both;
+      animation-timeline: --hero-fiber;
+      animation-range: contain 0% contain 100%;
+    }
+  }
+}
+
+@keyframes hero-fiber-out {
+  from {
+    transform: scale(1.35);
+  }
+  to {
+    transform: scale(0.82);
+    opacity: 0;
+  }
+}
+@keyframes hero-garment-in {
+  from {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes fade-out-up {
+  to {
+    opacity: 0;
+    transform: translateY(-1.5rem);
+  }
+}
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+
+/* ───────────────────────────────────────────────────────────────────
+ * ТОЛГОЙ ХЭСЭГ: дэмждэг хөтөчид эхэндээ тунгалаг, гүйлгэхэд бараан болно.
+ * Дэмждэггүй хөтөчид үргэлж бараан (уншигдахгүй болохоос сэргийлнэ).
+ * ─────────────────────────────────────────────────────────────────── */
+.site-header {
+  background-color: rgb(28 26 24 / 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgb(203 205 200 / 0.08);
+}
+@supports (animation-timeline: scroll()) {
+  .site-header {
+    animation: header-solidify linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 140px;
+  }
+}
+@keyframes header-solidify {
+  from {
+    background-color: rgb(28 26 24 / 0);
+    border-bottom-color: rgb(203 205 200 / 0);
+    backdrop-filter: blur(0);
+    -webkit-backdrop-filter: blur(0);
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+ * ГОВЬ — өөрөө тасралтгүй хөдөлдөг үзэгдэл (SVG + CSS, зураггүй).
+ * 15 секундийн мөчлөг: өдөр → жаргал → шөнө (од) → үүр. Манхнууд давхар бүрээрээ
+ * өөр хурдаар гулсана (parallax). Зөвхөн transform/opacity.
+ * Хөдөлгөөн багасгах горимд: жаргалын нэг тайван кадр.
+ * Дэлгэцээс гарсан үед .is-paused → бүх хөдөлгөөн зогсоно (зай, батарей хэмнэнэ).
+ * ─────────────────────────────────────────────────────────────────── */
+.gobi {
+  --cycle: 15s;
+}
+.gobi.is-paused * {
+  animation-play-state: paused !important;
+}
+.gobi__sky-day {
+  background: linear-gradient(to bottom, #3c5873 0%, #9a8a74 45%, #e2b27a 70%, #f0c38a 100%);
+}
+.gobi__sky-dusk {
+  background: linear-gradient(to bottom, #2a2238 0%, #7a3a3a 38%, #d4582a 66%, #f09a55 100%);
+  opacity: 1;
+}
+.gobi__sky-night {
+  background: linear-gradient(to bottom, #07080f 0%, #141523 55%, #2a2230 100%);
+  opacity: 0;
+}
+.gobi__stars {
+  opacity: 0;
+}
+.gobi__sun {
+  transform: translateY(22svh);
+}
+.gobi__shade {
+  background: #0b0a10;
+  opacity: 0.25;
+}
+.gobi__line {
+  opacity: 0;
+}
+.gobi__line--dusk {
+  opacity: 1;
+}
+.gobi__dune-track {
+  width: 200%;
+}
+.gobi__dust {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gobi__sky-dusk {
+    animation: gobi-dusk var(--cycle) linear infinite;
+  }
+  .gobi__sky-night {
+    animation: gobi-night var(--cycle) linear infinite;
+  }
+  .gobi__stars {
+    animation: gobi-night var(--cycle) linear infinite;
+  }
+  .gobi__star-twinkle {
+    animation: gobi-twinkle 1.6s ease-in-out infinite alternate;
+  }
+  .gobi__sun {
+    animation: gobi-sun var(--cycle) ease-in-out infinite;
+  }
+  .gobi__shade {
+    animation: gobi-shade var(--cycle) linear infinite;
+  }
+  .gobi__dune-track {
+    animation: gobi-pan linear infinite;
+    animation-duration: var(--speed, 120s);
+  }
+  .gobi__dust {
+    animation: gobi-dust ease-in-out infinite;
+    animation-duration: var(--dur, 9s);
+    animation-delay: var(--delay, 0s);
+  }
+  .gobi__line {
+    animation: var(--line-anim) var(--cycle) linear infinite;
+  }
+  .gobi__line--day {
+    --line-anim: gobi-line-day;
+  }
+  .gobi__line--dusk {
+    opacity: 0;
+    --line-anim: gobi-line-dusk;
+  }
+  .gobi__line--night {
+    --line-anim: gobi-line-night;
+  }
+  .gobi__progress {
+    animation: gobi-progress var(--cycle) linear infinite;
+  }
+
+  .marquee__track {
+    animation: marquee 38s linear infinite;
+  }
+}
+.gobi__progress {
+  transform-origin: left center;
+  transform: scaleX(0.45);
+}
+
+
+/* WebGL горим: canvas зөөлөн гарч ирээд CSS үзэгдлийг орлоно; бичгийг JS-ийн data-phase удирдана. */
+.gobi__canvas {
+  opacity: 0;
+  transition: opacity 0.9s ease-out;
+}
+.gobi--gl .gobi__canvas {
+  opacity: 1;
+}
+.gobi--gl .gobi__scene {
+  visibility: hidden;
+  transition: visibility 0s linear 1s;
+}
+.gobi--gl .gobi__scene * {
+  animation-play-state: paused !important;
+}
+.gobi.gobi--gl .gobi__line {
+  animation: none;
+  opacity: 0;
+  transform: translateY(1rem);
+  transition:
+    opacity 0.7s ease-out,
+    transform 0.7s var(--ease-out-soft);
+}
+.gobi.gobi--gl[data-phase="day"] .gobi__line--day,
+.gobi.gobi--gl[data-phase="dusk"] .gobi__line--dusk,
+.gobi.gobi--gl[data-phase="night"] .gobi__line--night {
+  opacity: 1;
+  transform: none;
+}
+.gobi.gobi--gl .gobi__progress {
+  animation: none;
+}
+
+
+/* Мөчлөгийн хуваарь: 0–30% өдөр, 30–50% жаргал, 50–85% шөнө, 85–100% үүр */
+@keyframes gobi-sun {
+  0%,
+  10% {
+    transform: translateY(-4svh);
+  }
+  48% {
+    transform: translateY(34svh);
+  }
+  52%,
+  85% {
+    transform: translateY(50svh);
+  }
+  100% {
+    transform: translateY(-4svh);
+  }
+}
+@keyframes gobi-dusk {
+  0%,
+  22% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0.6;
+  }
+  80% {
+    opacity: 0;
+  }
+  92% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes gobi-night {
+  0%,
+  42% {
+    opacity: 0;
+  }
+  58%,
+  82% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes gobi-shade {
+  0%,
+  25% {
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.3;
+  }
+  58%,
+  82% {
+    opacity: 0.62;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes gobi-twinkle {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes gobi-pan {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes gobi-dust {
+  0% {
+    opacity: 0;
+    transform: translate3d(-10vw, 0, 0);
+  }
+  20% {
+    opacity: var(--alpha, 0.5);
+  }
+  80% {
+    opacity: var(--alpha, 0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(60vw, -4vh, 0);
+  }
+}
+@keyframes gobi-line-day {
+  0%,
+  2% {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  6%,
+  26% {
+    opacity: 1;
+    transform: none;
+  }
+  31%,
+  100% {
+    opacity: 0;
+    transform: translateY(-1rem);
+  }
+}
+@keyframes gobi-line-dusk {
+  0%,
+  31% {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  35%,
+  50% {
+    opacity: 1;
+    transform: none;
+  }
+  55%,
+  100% {
+    opacity: 0;
+    transform: translateY(-1rem);
+  }
+}
+@keyframes gobi-line-night {
+  0%,
+  55% {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  59%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  97%,
+  100% {
+    opacity: 0;
+    transform: translateY(-1rem);
+  }
+}
+@keyframes gobi-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes fade-in-only {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+
+/* ───────────────────────────────────────────────────────────────────
+ * АДМИНЫ ТОЙМ — "удирдлагын төв". Графикийн өнгө dataviz дүрмээр шалгагдсан:
+ *   цуврал #e8693a (картанд 4.96:1), шатлал #f9c9ad→#b24a20 (ordinal PASS).
+ * ─────────────────────────────────────────────────────────────────── */
+.viz {
+  --viz-surface: #24211f;
+  --viz-grid: #34302c;
+  --viz-axis: #4a4540;
+  --viz-ink: #f3f2ef;
+  --viz-ink-2: #9c9d98;
+  --viz-series: #e8693a;
+  --viz-muted: #6b6c68;
+  --viz-good: #53c556;
+  --viz-warning: #fbb315;
+  --viz-critical: #e5534b;
+  --viz-stage-1: #f9c9ad;
+  --viz-stage-2: #f29a6b;
+  --viz-stage-3: #e0632f;
+  --viz-stage-4: #b24a20;
+}
+
+.hud-card {
+  position: relative;
+  background: var(--viz-surface, #24211f);
+  border: 1px solid rgb(203 205 200 / 0.08);
+}
+.hud-card::before,
+.hud-card::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  border-color: var(--color-ember);
+}
+.hud-card::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+.hud-card::after {
+  right: -1px;
+  bottom: -1px;
+  border-right: 1px solid;
+  border-bottom: 1px solid;
+}
+
+.viz-line {
+  filter: drop-shadow(0 0 6px rgb(232 105 58 / 0.55));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .viz-draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: viz-draw 1.6s var(--ease-out-soft) forwards;
+  }
+  .viz-fade {
+    animation: fade-in-only 0.9s ease-out both;
+    animation-delay: var(--d, 0ms);
+  }
+  .viz-grow-x {
+    transform-origin: left center;
+    animation: viz-grow-x 1s var(--ease-out-soft) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .viz-scan {
+    animation: viz-scan 1.8s ease-in-out 0.2s both;
+  }
+  .viz-pulse {
+    animation: viz-pulse 2s ease-out infinite;
+  }
+  .viz-slide-in {
+    animation: viz-slide-in 0.6s var(--ease-out-soft) both;
+  }
+}
+.viz-scan {
+  opacity: 0;
+}
+
+@keyframes viz-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes viz-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes viz-scan {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(var(--scan-distance, 100%));
+  }
+}
+@keyframes viz-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(232 105 58 / 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgb(232 105 58 / 0);
+  }
+}
+@keyframes viz-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.75rem);
+  }
+}
+
+/* Хэрэглэгч хөдөлгөөн багасгахыг хүссэн бол бүх хөдөлгөөнийг унтраана. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes loading-bar {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+ * ГАРЧ ИРЭХ ХӨДӨЛГӨӨН (src/components/site/reveal-observer.tsx)
+ * .reveal       — доороос дээш хурдан гарч ирнэ
+ * .reveal-media — дээр нь хөшиг доороос дээш "зурагдаж" нээгдэнэ (улбар шугамтай)
+ * Энд зөвхөн эхний (нуугдсан) төлөв; хөдөлгөөнийг JS (Web Animations) хийнэ.
+ * JS бэлэн болоход л html-д .reveal-ready нэмэгдэнэ → JS-гүй үед бүх зүйл харагдана.
+ * ─────────────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-ready .reveal {
+    opacity: 0;
+    transform: translate3d(0, 3rem, 0);
+  }
+  .reveal-ready .reveal-media {
+    position: relative;
+    isolation: isolate;
+  }
+  .reveal-ready .reveal-media::after,
+  .reveal-ready .reveal-media::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+  }
+  /* Хөшиг: доод ирмэг нь доороос дээш гүйнэ */
+  .reveal-ready .reveal-media::after {
+    background: var(--color-night);
+    transform-origin: top;
+  }
+  /* Хөшгийн ирмэгийг дагах улбар шугам */
+  .reveal-ready .reveal-media::before {
+    z-index: 6;
+    background: linear-gradient(to top, var(--color-ember-strong) 0 2px, transparent 2px);
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+ * ОРШИЛ (src/components/home/intro.tsx) — ~3.1 сек, дараа нь хөшиг дээш
+ * Үсгийг "зурах" (stroke-dashoffset) нь transform/opacity-оос гадуурх
+ * цорын ганц хөдөлгөөн: жижиг SVG, нэг удаа, хуудас ачаалахад л.
+ * ─────────────────────────────────────────────────────────────────── */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #0b0a09;
+  animation: intro-exit 0.9s cubic-bezier(0.76, 0, 0.24, 1) 3.1s forwards;
+}
+.intro.is-leaving {
+  animation: intro-exit 0.7s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+/* Хөшгийн доод ирмэгийн улбар шугам */
+.intro::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--color-ember-strong);
+  transform: scaleX(0);
+  animation: intro-rule 0.5s cubic-bezier(0.16, 1, 0.3, 1) 2.75s forwards;
+}
+.intro.is-leaving::after {
+  animation-delay: 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
+}
+
+/* Од */
+.intro__sky {
+  position: absolute;
+  inset: 0;
+  animation: intro-drift 4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.intro__stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  border-radius: 50%;
+  opacity: 0;
+}
+.intro__stars--1 {
+  animation:
+    intro-in 1.2s ease-out 0.2s forwards,
+    intro-twinkle 2.4s ease-in-out 1.4s infinite alternate;
+}
+.intro__stars--2 {
+  animation:
+    intro-in 1s ease-out 0.7s forwards,
+    intro-twinkle 1.7s ease-in-out 1.7s infinite alternate;
+}
+.intro__stars--3 {
+  animation:
+    intro-in 0.8s ease-out 1.15s forwards,
+    intro-twinkle 1.3s ease-in-out 2s infinite alternate;
+}
+.intro__comet {
+  position: absolute;
+  top: 16%;
+  left: 58%;
+  width: 180px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgb(250 214 160 / 0.95));
+  opacity: 0;
+  transform: rotate(-18deg) translate3d(-40vw, 0, 0);
+  animation: intro-comet 0.9s cubic-bezier(0.3, 0, 0.2, 1) 1.45s forwards;
+}
+.intro__glow {
+  position: absolute;
+  width: min(120vw, 1200px);
+  aspect-ratio: 2 / 1;
+  background: radial-gradient(closest-side, rgb(212 88 42 / 0.16), transparent);
+  opacity: 0;
+  animation: intro-in 1.6s ease-out 0.9s forwards;
+}
+.intro__glint {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  fill: #fbe6c8;
+  filter: drop-shadow(0 0 6px rgb(250 200 140 / 0.9));
+  opacity: 0;
+  transform: scale(0);
+  animation: intro-glint 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+/* Лого */
+.intro__mark {
+  position: relative;
+  display: flex;
+  width: min(92vw, 980px);
+  flex-direction: column;
+  align-items: center;
+}
+.intro__logo {
+  width: 100%;
+  overflow: visible;
+}
+.intro__mck-text {
+  font-family: var(--font-display), sans-serif;
+  font-size: 300px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.intro__cash-text {
+  font-family: var(--font-display), sans-serif;
+  font-size: 68px;
+  font-weight: 600;
+  letter-spacing: 28px;
+}
+.intro__draw {
+  fill: none;
+  stroke: var(--color-snow);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.intro__draw--mck {
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+  animation:
+    intro-draw 1.5s cubic-bezier(0.55, 0.1, 0.25, 1) 0.25s forwards,
+    intro-out 0.5s ease-out 1.75s forwards;
+}
+.intro__draw--cash {
+  stroke: var(--color-ember-strong);
+  stroke-width: 1.2;
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  animation:
+    intro-draw 1.2s cubic-bezier(0.55, 0.1, 0.25, 1) 0.75s forwards,
+    intro-out 0.5s ease-out 2s forwards;
+}
+.intro__fill {
+  opacity: 0;
+}
+.intro__fill--mck {
+  fill: var(--color-snow);
+  animation: intro-in 0.6s ease-out 1.45s forwards;
+}
+.intro__fill--cash {
+  fill: var(--color-ember-strong);
+  animation: intro-in 0.6s ease-out 1.75s forwards;
+}
+.intro__sheen {
+  transform: skewX(-18deg);
+  animation: intro-sheen 1s cubic-bezier(0.5, 0, 0.3, 1) 2.05s forwards;
+}
+.intro__country {
+  display: flex;
+  margin-top: clamp(0.75rem, 2vw, 1.5rem);
+  align-items: center;
+  gap: 1.25rem;
+  color: var(--color-cloud);
+  font-size: clamp(0.7rem, 1.2vw, 0.9rem);
+  font-weight: 500;
+  letter-spacing: 0.7em;
+}
+.intro__letters {
+  display: flex;
+  margin-right: -0.7em;
+}
+.intro__letters span {
+  opacity: 0;
+  transform: translate3d(0, 0.8em, 0);
+  animation: intro-letter 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.intro__rule {
+  width: clamp(1.5rem, 6vw, 4rem);
+  height: 1px;
+  background: var(--color-ember);
+  transform: scaleX(0);
+  transform-origin: right;
+  animation: intro-rule 0.7s cubic-bezier(0.16, 1, 0.3, 1) 1.8s forwards;
+}
+.intro__rule--r {
+  transform-origin: left;
+}
+/* Гарахдаа лого бага зэрэг томорч бүдгэрнэ */
+.intro.is-leaving .intro__mark,
+.intro__mark {
+  animation: intro-mark-out 0.8s cubic-bezier(0.76, 0, 0.24, 1) 3s forwards;
+}
+.intro.is-leaving .intro__mark {
+  animation-delay: 0s;
+}
+
+@keyframes intro-exit {
+  to {
+    transform: translate3d(0, -100%, 0);
+    visibility: hidden;
+  }
+}
+@keyframes intro-in {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes intro-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes intro-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes intro-rule {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes intro-letter {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes intro-twinkle {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.45;
+  }
+}
+@keyframes intro-drift {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes intro-comet {
+  0% {
+    opacity: 0;
+    transform: rotate(-18deg) translate3d(-40vw, 0, 0);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(-18deg) translate3d(30vw, 0, 0);
+  }
+}
+@keyframes intro-glint {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(-45deg);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(calc(var(--s, 1) * 1.3)) rotate(0deg);
+  }
+  100% {
+    opacity: 0.75;
+    transform: scale(calc(var(--s, 1) * 0.55)) rotate(20deg);
+  }
+}
+@keyframes intro-sheen {
+  from {
+    transform: skewX(-18deg) translate3d(0, 0, 0);
+  }
+  to {
+    transform: skewX(-18deg) translate3d(1300px, 0, 0);
+  }
+}
+@keyframes intro-mark-out {
+  to {
+    opacity: 0;
+    transform: scale(1.06) translate3d(0, -2rem, 0);
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+ * ЗҮҮН ЦЭСНИЙ САМБАР (src/components/site/site-menu.tsx)
+ * Самбар нээгдэхэд мөр бүр зүүнээс дараалан гулсаж орно (--i = дараалал).
+ * ─────────────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .site-menu .site-menu__item {
+    animation: site-menu-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(0.12s + var(--i, 0) * 0.04s);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-menu {
+    transition-duration: 0s !important;
+  }
+}
+@keyframes site-menu-in {
+  from {
+    opacity: 0;
+    transform: translate3d(-1.5rem, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Сагсны мэдэгдэл — зөөлөн гарч ирнэ */
+@media (prefers-reduced-motion: no-preference) {
+  .cart-toast {
+    animation: cart-toast 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+@keyframes cart-toast {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.5rem, 0);
+  }
+}
+
+/* Захиалга амжилттай — тэмдэг зурагдана */
+.success-mark__path {
+  stroke-dasharray: 26;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .success-mark {
+    animation: cart-toast 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .success-mark__path {
+    stroke-dashoffset: 26;
+    animation: intro-draw 0.7s cubic-bezier(0.65, 0, 0.35, 1) 0.25s forwards;
+  }
 }
